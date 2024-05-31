@@ -14,20 +14,25 @@ You can also manually _add_, _edit_ and _remove_ positions in this file. Just op
 
 ## Structure of positions
 
-FFor every positions you need to specify a _dimension_, _list_ and _name_. The combination of these 3 labels needs to be a unique combination among all saved positions. This combination is called **FQN** (fully qualified name) and is defined as `<dimension>.<list>.<name>`.
-
-> The FQN is used to save and find positions in the database.
+FFor every positions you need to specify a _dimension_, _list_ and _name_. The combination of these 3 labels needs to be a unique combination among all saved positions. This combination is called **FQN** (fully qualified name).
 
 Individual positions are each assigned to a list. Lists are created on-the-fly if not present. Each list is then assigned to its respective dimension in the game.
 
-### Dimensions
+### FQN
+
+The FQN is is defined as `<dimension>.<list>.<name>`.
+
+It is used to save and find positions in the database.
+
+
+### Dimension
 
 The available dimensions are:
 - world _(the overworld)_
 - nether
 - end
 
-### Lists
+### List
 
 Lists can be freely named. Allowed characters are:
 - A-Z
@@ -65,6 +70,31 @@ For some of these commands, **additional arguments are necessary!**
 
 Usage:
 ```
-/pos get <fqn>
+/pos get [<dimension>].[<list>].<name>
 ```
 
+Example:
+```
+/pos get world.bases.main
+```
+
+Dimension and list can be ommitted and will be auto-filled with the player's current dimension and the `default` list respectively.
+
+Example:
+Command | Result
+-- | --
+```/pos get bases.main``` | Will auto-fill to `/pos get <current_dimension>.bases.main` based on which dimension the player is currently in.
+```/pos get main``` | Will auto-fill to `/pos get <current_dimension>.default.main` based on which dimension the player is currently in.
+
+When you are not sure what FQN the position has, that you want to find, you can instead use the **wildcard** `+` for dimension, list and/or name. Keep in mind, that ommitted dimension and list will still auto-fill like before.
+
+Example:
+Command | Result
+-- | --
+```/pos get +``` | Will auto-fill to `pos get <current_dimension>.default.+` and <br> show all positions that are in your current dimension and the `default` list.
+```/pos get +.bases.+``` | Will get all positions that are in the list `bases` from all dimensions.
+```/pos get nether.+.spawn``` | Will get all posistions that are named `spawn` and in the dimension <br> `nether` regardless of what list they are in.
+
+When **multiple positions** were found, the command `get` will show a list of all positions found (no coordinates).
+
+When just a **single position** was found, it will show the coordinates and dimension of this position and if it is in the same dimension, it will show the distance to it.

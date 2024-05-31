@@ -119,7 +119,7 @@ Example:
 
 #### Ommitting dimension and list
 
-See [/pos get](#showing-a-saved-position-pos-get)
+See [`/pos get`](#ommitting-dimension-and-list)
 
 #### Player position vs. targeted block
 
@@ -151,3 +151,84 @@ Using position of targeted block:
 ```
 
 When using the wildcard you have to enclose your [FQN](#fqn) with quotation marks.
+
+### Updating a saved position `/pos update`
+
+#### Usage
+```
+/pos update [<dimension>].[<list>].<name>
+```
+
+Documentation and examples see [`/pos set`](#saving-a-new-position-pos-set).
+
+**Auto increments** cannot be used with `/pos update`.
+
+### Removing a saved position `/pos rem`
+
+#### Usage
+```
+/pos rem [<dimension>].[<list>].<name>
+```
+
+Documentation and examples see [`/pos get`](#showing-a-saved-position-pos-get).
+
+**Wildcards** cannot be used with `/pos rem`.
+
+### Showing saved positions near player `/pos near`
+
+Show positions that are near the player. This only works for the current [dimension](#dimension).
+
+#### Usage
+```
+/pos near [<radius>]
+```
+
+Ommitting the _radius_ will show the nearest position to the player, regardless of its distance.
+
+Examples:
+Command | Description
+-- | --
+```/pos near 20``` | Will show saved positions that are no more than 20 blocks away.
+```/pos near``` | Will show the nearest position to the player.
+
+#### Results
+
+See [`/pos get` results](#results).
+
+### Showing saved lists `/pos lists`
+
+Show all lists of saved positions. This command will show lists in all dimensions.
+
+#### Usage
+```
+/pos lists
+```
+
+### Get in-game help `/pos help`
+
+This command will show you a summary of this wiki in-game
+
+#### Usage
+```
+/pos help [<page>]
+```
+
+Example:
+```
+/pos help get
+```
+
+#### Available help pages
+Page | Content
+-- | --
+`1` | Overview of help pages
+`2` | Available commands
+`3` | Overview additional help pages
+`get` | Command `get`
+`set` | Command `set`
+`update` | Command `update`
+`rem` | Command `rem`
+`lists` | Command `lists`
+`dim` | Explanation of dimension in FQN
+`list` | Explanation of list in FQN
+`name` or `fqn` | Explanation of name in FQN

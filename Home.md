@@ -68,7 +68,7 @@ For some of these commands, **additional arguments are necessary!**
 
 ### Showing a saved position `/pos get`
 
-Usage:
+#### Usage:
 ```
 /pos get [<dimension>].[<list>].<name>
 ```
@@ -78,6 +78,8 @@ Example:
 /pos get world.bases.main
 ```
 
+#### Ommitting dimension and list
+
 Dimension and list can be ommitted and will be auto-filled with the player's current dimension and the `default` list respectively.
 
 Example:
@@ -85,6 +87,8 @@ Command | Result
 -- | --
 ```/pos get bases.main``` | Will auto-fill to `/pos get <current_dimension>.bases.main` based on which dimension the player is currently in.
 ```/pos get main``` | Will auto-fill to `/pos get <current_dimension>.default.main` based on which dimension the player is currently in.
+
+#### Wildcards
 
 When you are not sure what FQN the position has, that you want to find, you can instead use the **wildcard** `+` for dimension, list and/or name. Keep in mind, that ommitted dimension and list will still auto-fill like before.
 
@@ -95,6 +99,55 @@ Command | Result
 ```/pos get +.bases.+``` | Will get all positions that are in the list `bases` from all dimensions.
 ```/pos get nether.+.spawn``` | Will get all posistions that are named `spawn` and in the dimension <br> `nether` regardless of what list they are in.
 
+#### Results
+
 When **multiple positions** were found, the command `get` will show a list of all positions found (no coordinates).
 
 When just a **single position** was found, it will show the coordinates and dimension of this position and if it is in the same dimension, it will show the distance to it.
+
+### Saving a new position `/pos set`
+
+#### Usage
+```
+/pos set [<dimension>].[<list>].<name>
+```
+
+Example:
+```
+/pos set world.bases.main
+```
+
+#### Ommitting dimension and list
+
+See [/pos get](#showing-a-saved-position-pos-get)
+
+#### Player position vs. targeted block
+
+Normally, the coordinates you are standing at are saved as the new position. If you want to save the coordinates of the block you are looking at instead, you can add `target` (short alias `t`) at the end of your command.
+
+Example:
+```
+/pos set lava_source target
+```
+
+#### Automatic increments
+
+If you want to add a new position to a series of saved positions, you can use the **wildcard** `%` as a replacement for a number at the very end of the name. This will look for saved positions with the same dimension, list and name and determine the highest number in this series. The new position will be saved with the next higher number in this series.
+
+Example:
+Full name:
+```
+/pos set "world.outposts.pillager-%"
+```
+
+Ommitting dimension:
+```
+/pos set "outposts.pillager-%"
+```
+
+Using position of targeted block:
+```
+/pos set "pillager-%" t
+```
+
+When using the wildcard you have to enclose your [FQN](#fqn) with quotation marks.
